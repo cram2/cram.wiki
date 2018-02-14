@@ -4,7 +4,11 @@ O1: advance on pick and place plans for PR2
   * KR1.3: Pick 3 different objects from 2 different drawers in projection
   * KR1.4: Implement setting a table scenario in projection
 
-O2: episodic memories
+O2: extended logger so it is able to log robot queries to knowledge bases
+  * KR2.1: log knowrob queries
+  * KR2.2: log query answers
+  * KR2.3: develop solution which is compatible with designator resolution query interface
+  * KR2.4: log all queries from Pick and Place Demo
 
 O3: better user experience for CRAM
   * KR3.1: tutorial on json_prolog
