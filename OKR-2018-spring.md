@@ -24,5 +24,5 @@ O4: Boxy plans for assembly
 O5: Experiment with CRAM
   * KR5.1: Paper draft about generating new plans from humans performing actions in VR (w/ Alina)
   * KR5.2: Paper draft about performing plan transformations on real robot plans (w/ Arthur)
-  * KR5.3: Paper draft about framework for learning from big amount of data from OpenEASE (w/ Sebastian & evtl. Chris)
+  * KR5.3: Improve PR2 performing pick and place task through learning from the log files and reduce the error rate 80% and execution time 50% (w/ Sebastian & evtl. Chris)
 
