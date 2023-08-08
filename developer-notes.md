@@ -1,5 +1,3 @@
-# Cram-develop notes
-
 # Manipulation-interface
 ### all defgeneric functions
 - [get-action-gripping-effort(object-type)](#man-int:get-action-gripping)
