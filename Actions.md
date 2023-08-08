@@ -161,3 +161,132 @@ More examples of this action can be found in the demo.lisp of cram_pr2_cut_pour_
 - Rotation axis for revolute joints is Z (in world)
 - Every container-link has a rigid-body with a pose
 - A container's URDF joints don't branch. (Only the first "to-joint" of an link is followed when going down the hierarchy to find a handle or joint-type)
+
+
+
+# Fetch-and-deliver
+
+
+### How to use: 
+```lisp=
+      (exe:perform
+       (an action
+           (type transporting)
+           (object ?object)
+           (context :table-setting)
+           ;; (grasps (:back :top :front))
+           (desig:when ?arm
+             (arms (?arm)))
+           ;; (desig:when ?grasp
+           ;;   (grasp ?grasp))
+           (target ?deliver-location)
+           ))
+```
+    
+### Fetch-and-deliver-designators:
+The designator is resolved in this order:
+* type: navigation to location (go-without-collisions)
+* type: turning-towards 
+* type: accessing/sealing (it is resolved by location with :in, :above context)
+* type: search-for-object
+* type: fetching, contains this:
+    * object
+    * arms
+    * grasp
+    * robot-location
+    * look-location
+    * pick-up-action
+* type: deliver, contains this:
+    * object
+    * arm
+    * context
+    * target
+    * target stable?
+    * robot-location
+    * place-action
+* type: transport (same as deliver just without place) 
+
+
+### Fetch-and-deliver-plans
+* defun go-without-collisions
+* defun turn-toward
+* defun manipulate enviroment
+* defun fetch
+* defun deliver
+* defun drop-at-sink
+* defun transport
+
+    
+### Adding-new-context-to-fetch-and-deliver    
+If you want to add a new context you'll have to change/add the following files accordingly.
+* ==cram_knowrob/cram_knowrob_vr/src/queriess.lisp==
+    *  query-name-and-surface-T-object-by-object-type (l/279)
+    *  query-surface-name-dim-and-surface-T-object-by-object-type (l/345)
+    *  query-name-and-surface-T-camera-by-object-type (l/415)
+       
+```lisp=
+;;line: 
+  (case context
+        ;; if we're setting a table, the source ("Start") should not be island,
+        ;; and destination ("End") should be island
+        (:table-setting
+         (if (equal start-or-end "Start")
+             ", not(owl_subclass_of(SurfaceType, knowrob:'IslandArea'))."
+             ", owl_subclass_of(SurfaceType, knowrob:'IslandArea')."))
+        ;; in case of table cleaning it's the other way around:
+        ;; source "Start" should be island, destination "End" should not be island
+        (:table-cleaning
+         (if (equal start-or-end "Start")
+             ", owl_subclass_of(SurfaceType, knowrob:'IslandArea')."
+             ", not(owl_subclass_of(SurfaceType, knowrob:'IslandArea'))."))
+```
+
+* ==cram_demos/cram_object_knowledge/src/household.lisp==
+    * make-locations example:
+```lisp=
+;;;;;;;; fetching locations
+
+(mapcar (lambda (type)
+          (defmethod man-int:get-object-likely-location :heuristics 20
+              ((object-type (eql type))
+               environment human
+               (context (eql :table-setting-counter)))
+            (make-location-on-sink-left-front environment)))
+        '(:plate))
+        
+;;;;;;;;; destination locations
+
+(mapcar (lambda (object-type)
+          (defmethod man-int:get-object-destination :heuristics 20
+              ((object-type (eql object-type))
+               environment human
+               (context (eql :table-setting-counter)))
+            (make-location-on-kitchen-island-slots object-type environment)))
+        '(:bowl :plate))       
+        
+;;;;;;;; kitchen island location
+
+(defun make-location-on-kitchen-island-slots (?object-type ?environment-name)
+  (desig:a location
+           (on (desig:an object
+                         (type counter-top)
+                         (urdf-name kitchen-island-surface)
+                         (owl-name "kitchen_island_counter_top")
+                         (part-of ?environment-name)))
+           (for (desig:an object (type ?object-type)))
+           (side back)
+           (side right)
+           (range-invert 0.5)
+           (context table-setting)
+           (object-count 3)))
+           
+```
+:::warning
+Finally, get-object-destination of :table-setting is
+no the same as object-likely-location of :table-cleaning,
+as during setting we are relative to another object,
+and during cleaning that object might already be taken away.
+:::
+
+
+&uarr; [Back to Top](#Cram-Developing-Notes)
