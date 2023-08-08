@@ -290,3 +290,88 @@ and during cleaning that object might already be taken away.
 
 
 &uarr; [Back to Top](#Cram-Developing-Notes)
+
+# Grasping
+For defining a new grasping pose on object you'll need to consider how the gripper is turned. Please take a look on the following picture.
+![](https://hackmd.informatik.uni-bremen.de/uploads/36132e07d272621fb3752ce18.png)
+
+The Parameter are the following:
+```lisp
+;; back / front
+(defparameter *x-across-z-grasp-rotation*
+  '(( 0  0 -1)
+    (-1  0  0)
+    ( 0  1  0)))
+(defparameter *x-across-z-grasp-rotation-2*
+  '((0  0 -1)
+    (1  0  0)
+    (0 -1  0)))
+(defparameter *-x-across-z-grasp-rotation*
+  '((0 0 1)
+    (1 0 0)
+    (0 1 0)))
+(defparameter *-x-across-z-grasp-rotation-2*
+  '(( 0  0  1)
+    (-1  0  0)
+    ( 0 -1  0)))
+(defparameter *x-across-y-grasp-rotation*
+  '(( 0  0 -1)
+    ( 0 -1  0)
+    (-1  0  0)))
+(defparameter *-x-across-y-grasp-rotation*
+  '(( 0  0  1)
+    ( 0  1  0)
+    (-1  0  0)))
+(defparameter *-x-across-y-grasp-rotation*
+  '(( 0  0  1)
+    ( 0  1  0)
+    (-1  0  0)))
+
+;; side
+(defparameter *y-across-z-grasp-rotation*
+  '((1  0  0)
+    (0  0 -1)
+    (0  1  0)))
+(defparameter *-y-across-z-grasp-rotation*
+  '((-1 0 0)
+    ( 0 0 1)
+    ( 0 1 0)))
+(defparameter *y-across-z-flipped-grasp-rotation*
+  '((-1  0  0)
+    ( 0  0 -1)
+    ( 0 -1  0)))
+(defparameter *-y-across-z-flipped-grasp-rotation*
+  '((1  0 0)
+    (0  0 1)
+    (0 -1 0)))
+(defparameter *y-across-x-grasp-rotation*
+  '((0   1  0)
+    (0   0  -1)
+    (-1  0  0)))
+(defparameter *-y-across-x-grasp-rotation*
+  '((0  -1  0)
+    (0   0  1)
+    (-1  0  0)))
+
+;; top
+(defparameter *z-across-x-grasp-rotation*
+  '((0  1  0)
+    (1  0  0)
+    (0  0 -1)))
+(defparameter *z-across-y-grasp-rotation*
+  '((1  0  0)
+    (0 -1  0)
+    (0  0 -1)))
+(defparameter *z-diagonal-grasp-rotation*
+  `((,*-sin-pi/4* ,*sin-pi/4*  0)
+    (,*sin-pi/4*  ,*sin-pi/4*  0)
+    (0            0           -1)))
+
+;; bottom
+(defparameter *-z-across-x-grasp-rotation*
+  '((0 -1  0)
+    (1  0  0)
+    (0  0  1)))
+
+```
+&uarr; [Back to Top](#Cram-Developing-Notes)
