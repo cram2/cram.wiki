@@ -1,10 +1,10 @@
-### Nutshell
+# Nutshell
 CRAM serves as a comprehensive toolbox intended for the creation, implementation, and deployment of software on self-governing robots. Within this framework, a variety of tools and libraries are available to facilitate the process of robot software development. This includes features like geometric reasoning and swift simulation mechanisms, which contribute to the formulation of cognition-driven control programs. These programs are designed to bestow a high degree of autonomy upon robots.
 
 Furthermore, CRAM offers introspection tools that empower robots to engage in reflective analysis of their past actions. Through this capability, robots can enhance their performance by independently refining their plans. The associated repository contains all the necessary components for development within the "bullet world," alternatively referred to as "rapid fire projection." Within this simulated environment, robots appear to execute actions with remarkable speed, sometimes resembling teleportation. This is attributed to the utilization of the bullet world, a tool that expedites the creation and testing of new robot plans.
 
 
-### Directory
+# Directory
 * **cram_3rdparty** 3rd party Lisp libraries wrapped into ROS packages.
 * **cram_bullet_world** Bullet physics engine-based and OpenGl offscreen rendering-based reasoning mechanisms.
 * **cram_interfaces* Common libraries and interfaces building on top of CRAM core. 
@@ -13,12 +13,7 @@ Furthermore, CRAM offers introspection tools that empower robots to engage in re
 * **cram_locations** Costmap and Semantic Map for all the locations.
 * **cram_tutorials** Tutorials for: [cram-turtorials](http://cram-system.org/tutorials).
 
-### urdf_environment_manipulation
-cram_urdf_environment_manipulation
-=================================
-
-CRAM packages related to ...
-
+# urdf_environment_manipulation
 
 Navigating towards a location for conveniently opening / closing drawer:
 
@@ -116,8 +111,7 @@ When using this package some assumptions are put on the URDF of the environment,
 - Every container-link has a rigid-body with a pose
 - A container's URDF joints don't branch. (Only the first "to-joint" of an link is followed when going down the hierarchy to find a handle or joint-type)
 
-### actions
-## Holding
+# Holding
 
 Holding behaves like picking-up, but does no lift motion after the object was grasped. Actually, inside of CRAM, after the action of type holding was resolved the pick-up method in cram-mobile-pick-place-plans is called with the key :hold being T.
 
@@ -138,7 +132,7 @@ Holding needs the object it should hold, which arm it should use and how it shou
 
 More examples of this action can be found in the demo.lisp of cram_pr2_cut_pour_demo.
 
-## Slicing
+# Slicing
 
 Slicing is implemented as a chain of approaching motions, which are calculated during execution in cram-manipulation-interfaces::get-action-trajectory methods. 
 
@@ -161,7 +155,7 @@ The object designator `?object-to-slice` needs to hold the objects type, name an
 
 More examples of this action can be found in the demo.lisp of cram_pr2_cut_pour_demo.
 
-## Pouring
+# Pouring
 
 Pouring is implemented as a chain of approach and tilting events, which in the end make it possible to move arms in sequence. The tilting rotates the object from which should be poured from always around 100 degrees.
 
