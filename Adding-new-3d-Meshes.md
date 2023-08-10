@@ -1,5 +1,3 @@
-### **Setting Up a 3D Mesh**
-
 When integrating a 3D mesh into the bullet world, there are several crucial steps and considerations to ensure correct placement and representation.
 
 
